@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduDashboard - Modern Education System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #2f3e46;
+      color: #fff;
+      padding: 20px;
+      position: fixed;
+      height: 100%;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 22px;
+      color: #00b4d8;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #00b4d8;
+    }
+
+    /* Main */
+    .main {
+      margin-left: 220px;
+      width: calc(100% - 220px);
+      padding: 20px;
+    }
+
+    .navbar {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .navbar h1 {
+      font-size: 24px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .chart-placeholder {
+      width: 100%;
+      height: 150px;
+      background: #e0f7fa;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #0077b6;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+      .main {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>EduDashboard</h2>
+    <a href="#">📊 Dashboard</a>
+    <a href="#">📚 Courses</a>
+    <a href="#">👨‍🎓 Students</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <div class="main">
+    <div class="navbar">
+      <h1>Welcome, Admin</h1>
+      <div>
+        <input type="text" placeholder="Search..." style="padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc;" />
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="card">
+        <h3>Total Students</h3>
+        <p id="students-count">1,245</p>
+      </div>
+      <div class="card">
+        <h3>Active Courses</h3>
+        <p>32</p>
+      </div>
+      <div class="card">
+        <h3>New Registrations</h3>
+        <p>120 this week</p>
+      </div>
+      <div class="card">
+        <h3>Progress Chart</h3>
+        <div class="chart-placeholder">[Chart Placeholder]</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // JS Logic can be expanded as needed
+    const studentCount = document.getElementById('students-count');
+    // Fake update
+    setTimeout(() => {
+      studentCount.textContent = '1,250';
+    }, 3000);
+  </script>
+</body>
+</html>
